@@ -1,0 +1,103 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="usecase-a5" name="Poin 5 - Use Case Diagram">
+    <mxGraphModel dx="1417" dy="1140" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#607D8B;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="555" width="680" x="250" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="heading" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=18;strokeColor=none;fillColor=none;" value="Aplikasi Reservasi Lapangan Olahraga" vertex="1">
+          <mxGeometry height="32" width="400" x="390" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="pelanggan" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;align=center;fontSize=14;" value="Pelanggan" vertex="1">
+          <mxGeometry height="125" width="90" x="70" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;align=center;fontSize=14;" value="Admin / Pengelola" vertex="1">
+          <mxGeometry height="125" width="120" x="1010" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_daftar" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Daftar Lapangan" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ketersediaan" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000066;" value="Lihat Ketersediaan" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reservasi" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Melakukan Reservasi" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_biaya" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Hitung Total Biaya" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_lihat" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Lihat Reservasi Saya" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_batal" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Batalkan Reservasi" vertex="1">
+          <mxGeometry height="48" width="205" x="320" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#001933;" value="Login Admin" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_lapangan" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Kelola Data Lapangan" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_pelanggan" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Kelola Data Pelanggan" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_periksa" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Periksa Reservasi" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_laporan_res" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000033;" value="Laporan Reservasi" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_laporan_lap" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF2F8;strokeColor=#6C8EBF;fontSize=14;fontColor=#000066;" value="Laporan Lapangan" vertex="1">
+          <mxGeometry height="48" width="205" x="655" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_1" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_daftar" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_2" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_ketersediaan" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_3" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_reservasi" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_4" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_biaya" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_5" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_lihat" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_6" edge="1" parent="1" source="pelanggan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_batal" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_1" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_2" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_lapangan" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_3" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_pelanggan" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_4" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_periksa" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_5" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_laporan_res" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_a_6" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#333333;" target="uc_laporan_lap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include_ketersediaan" edge="1" parent="1" source="uc_reservasi" style="dashed=1;dashPattern=6 4;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#D97706;fontSize=12;labelBackgroundColor=#FFFFFF;" target="uc_ketersediaan" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include_biaya" edge="1" parent="1" source="uc_reservasi" style="dashed=1;dashPattern=6 4;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;strokeColor=#D97706;fontSize=12;labelBackgroundColor=#FFFFFF;" target="uc_biaya" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#555555;strokeColor=none;fillColor=none;" value="Relasi &amp;lt;&amp;lt;include&amp;gt;&amp;gt;: Melakukan Reservasi selalu memeriksa ketersediaan dan menghitung total biaya." vertex="1">
+          <mxGeometry height="40" width="680" x="250" y="690" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
