@@ -4,6 +4,11 @@
  */
 package id.ac.uniska.pbo2.proyek.pbo2.a5.dao.memori;
 
+import id.ac.uniska.pbo2.proyek.pbo2.a5.dao.PelangganDao;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.model.Pelanggan;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author user

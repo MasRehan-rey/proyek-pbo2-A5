@@ -1,26 +1,34 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
 
 package id.ac.uniska.pbo2.proyek.pbo2.a5;
 
-/**
- *
- * @author Raihan
- */
+import com.formdev.flatlaf.FlatLightLaf;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.controller.LapanganController;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.dao.memori.LapanganDaoMemori;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.view.FormMasterLapangan;
+
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
 public class Main {
 
     public static void main(String[] args) {
-
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup();
+            FlatLightLaf.setup();
         } catch (Exception e) {
-            System.err.println("Gagal mengatur FlatLaf: " + e.getMessage());
+            System.err.println("FlatLaf gagal: " + e.getMessage());
         }
 
-        java.awt.EventQueue.invokeLater(() -> {
-            System.out.println("Aplikasi Reservasi Lapangan Olahraga");
-            System.out.println("FlatLaf berhasil diinisialisasi!");
+        SwingUtilities.invokeLater(() -> {
+            LapanganDaoMemori dao = new LapanganDaoMemori();
+            LapanganController controller = new LapanganController(dao);
+            FormMasterLapangan form = new FormMasterLapangan(controller);
+
+            JFrame frame = new JFrame("Aplikasi Reservasi Lapangan Olahraga");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setContentPane(form);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
         });
     }
 }
