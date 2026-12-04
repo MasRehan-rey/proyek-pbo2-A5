@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-04T01:20:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="domain" name="1 - Class Diagram Domain">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="lapangan" value="Lapangan&lt;br&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-weight:normal;font-size:13px&quot;&gt;- id: int&lt;br&gt;- nama: String&lt;br&gt;- jenis: String&lt;br&gt;- tarifPerJam: double&lt;br&gt;- status: String&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-weight:normal;font-size:13px&quot;&gt;+ Lapangan(id: int, nama: String, jenis: String, tarifPerJam: double, status: String)&lt;br&gt;+ getId(): int&lt;br&gt;+ setId(id: int): void&lt;br&gt;+ getNama(): String&lt;br&gt;+ setNama(nama: String): void&lt;br&gt;+ getJenis(): String&lt;br&gt;+ setJenis(jenis: String): void&lt;br&gt;+ getTarifPerJam(): double&lt;br&gt;+ setTarifPerJam(tarifPerJam: double): void&lt;br&gt;+ getStatus(): String&lt;br&gt;+ setStatus(status: String): void&lt;/div&gt;" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;shadow=0;whiteSpace=wrap;align=center;fontStyle=1;fontSize=16;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="120" y="150" width="400" height="410" as="geometry"/>
+        </mxCell>
+        <mxCell id="pelanggan" value="Pelanggan&lt;br&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-weight:normal;font-size:13px&quot;&gt;- id: int&lt;br&gt;- nama: String&lt;br&gt;- noTelepon: String&lt;br&gt;- email: String&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left;font-weight:normal;font-size:13px&quot;&gt;+ Pelanggan(id: int, nama: String, noTelepon: String, email: String)&lt;br&gt;+ getId(): int&lt;br&gt;+ setId(id: int): void&lt;br&gt;+ getNama(): String&lt;br&gt;+ setNama(nama: String): void&lt;br&gt;+ getNoTelepon(): String&lt;br&gt;+ setNoTelepon(noTelepon: String): void&lt;br&gt;+ getEmail(): String&lt;br&gt;+ setEmail(email: String): void&lt;/div&gt;" style="swimlane;html=1;startSize=34;horizontal=1;rounded=0;shadow=0;whiteSpace=wrap;align=center;fontStyle=1;fontSize=16;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="400" height="330" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lapisan" name="2 - Class Diagram Lapisan">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="form" value="FormMasterLapangan&lt;br&gt;&lt;font style=&quot;font-size:12px;font-weight:normal&quot;&gt;&amp;lt;&amp;lt;JPanel&amp;gt;&amp;gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="50" width="300" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="controller" value="LapanganController&lt;br&gt;&lt;font style=&quot;font-size:12px;font-weight:normal&quot;&gt;- dao: LapanganDao&lt;br&gt;+ tampilkanData()&lt;br&gt;+ tambahLapangan()&lt;br&gt;+ ubahLapangan()&lt;br&gt;+ hapusLapangan()&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="190" width="300" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="dao" value="LapanganDao&lt;br&gt;&lt;font style=&quot;font-size:12px;font-weight:normal&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Lapangan&amp;gt;&lt;br&gt;+ findById(id: int): Lapangan&lt;br&gt;+ insert(lapangan): void&lt;br&gt;+ update(lapangan): void&lt;br&gt;+ delete(id: int): void&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="400" y="410" width="300" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="memori" value="LapanganDaoMemori&lt;br&gt;&lt;font style=&quot;font-size:12px;font-weight:normal&quot;&gt;- data: List&amp;lt;Lapangan&amp;gt;&lt;br&gt;+ findAll()&lt;br&gt;+ findById()&lt;br&gt;+ insert()&lt;br&gt;+ update()&lt;br&gt;+ delete()&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="70" y="430" width="260" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="Lapangan&lt;br&gt;&lt;font style=&quot;font-size:12px;font-weight:normal&quot;&gt;- id: int&lt;br&gt;- nama: String&lt;br&gt;- jenis: String&lt;br&gt;- tarifPerJam: double&lt;br&gt;- status: String&lt;br&gt;+ getter/setter&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="790" y="410" width="280" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="dependency: menggunakan controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeWidth=2;" edge="1" parent="1" source="form" target="controller"/>
+        <mxCell id="e2" value="dependency: memanggil DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeWidth=2;" edge="1" parent="1" source="controller" target="dao"/>
+        <mxCell id="e3" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=0;strokeWidth=2;" edge="1" parent="1" source="memori" target="dao"/>
+        <mxCell id="e4" value="dependency: menggunakan Lapangan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeWidth=2;" edge="1" parent="1" source="controller" target="model"/>
+        <mxCell id="e5" value="dependency: menyimpan data Lapangan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeWidth=2;" edge="1" parent="1" source="memori" target="model"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
