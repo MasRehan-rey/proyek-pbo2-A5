@@ -1,0 +1,10 @@
+
+target/
+build/
+dist/
+*.class
+nbproject/private/
+.idea/
+
+# Database credentials
+config.properties
