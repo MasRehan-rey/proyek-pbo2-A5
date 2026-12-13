@@ -1,84 +1,98 @@
 package id.ac.uniska.pbo2.proyek.pbo2.a5.dao.jdbc;
 
 import id.ac.uniska.pbo2.proyek.pbo2.a5.config.Database;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.dao.DataAksesException;
 import id.ac.uniska.pbo2.proyek.pbo2.a5.dao.LapanganDao;
 import id.ac.uniska.pbo2.proyek.pbo2.a5.model.Lapangan;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Implementasi DAO lapangan menggunakan JDBC. */
+/**
+ * Implementasi DAO lapangan menggunakan JDBC.
+ */
 public class LapanganDaoJdbc implements LapanganDao {
+
+    private static final String SELECT = "SELECT id_lapangan, nama, jenis, tarif_per_jam, status FROM lapangan";
+
     @Override
     public List<Lapangan> findAll() {
-        String sql = "SELECT id_lapangan, nama, jenis, tarif_per_jam, status FROM lapangan ORDER BY id_lapangan";
-        List<Lapangan> hasil = new ArrayList<>();
-        try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                hasil.add(new Lapangan(rs.getInt("id_lapangan"), rs.getString("nama"),
-                    rs.getString("jenis"), rs.getDouble("tarif_per_jam"), rs.getString("status")));
-            }
-            return hasil;
-        } catch (SQLException e) {
-            throw new IllegalStateException("Gagal mengambil data lapangan: " + e.getMessage(), e);
-        }
+        return query(SELECT + " ORDER BY id_lapangan");
+    }
+
+    @Override
+    public List<Lapangan> search(String keyword) {
+        String k = "%" + keyword.trim() + "%";
+        return query(SELECT + " WHERE nama LIKE ? OR jenis LIKE ? OR status LIKE ? ORDER BY id_lapangan", k, k, k);
     }
 
     @Override
     public Lapangan findById(int id) {
-        String sql = "SELECT id_lapangan, nama, jenis, tarif_per_jam, status FROM lapangan WHERE id_lapangan=?";
+        List<Lapangan> rows = query(SELECT + " WHERE id_lapangan = ?", id);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    @Override
+    public boolean existsByNama(String nama, int excludeId) {
+        return !query(SELECT + " WHERE nama = ? AND id_lapangan <> ?", nama.trim(), excludeId).isEmpty();
+    }
+
+    @Override
+    public void insert(Lapangan x) {
+        String sql = "INSERT INTO lapangan(nama, jenis, tarif_per_jam, status) VALUES(?,?,?,?)";
         try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) return new Lapangan(rs.getInt("id_lapangan"), rs.getString("nama"),
-                    rs.getString("jenis"), rs.getDouble("tarif_per_jam"), rs.getString("status"));
-                return null;
-            }
+            ps.setString(1, x.getNama().trim());
+            ps.setString(2, x.getJenis().trim());
+            ps.setDouble(3, x.getTarifPerJam());
+            ps.setString(4, x.getStatus());
+            ps.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("Gagal mencari lapangan: " + e.getMessage(), e);
+            throw new DataAksesException("Data lapangan gagal ditambahkan. Periksa nama yang mungkin sudah digunakan.", e);
         }
     }
 
     @Override
-    public void insert(Lapangan l) {
-        String sql = "INSERT INTO lapangan(id_lapangan,nama,jenis,tarif_per_jam,status) VALUES(?,?,?,?,?)";
+    public void update(Lapangan x) {
+        String sql = "UPDATE lapangan SET nama=?, jenis=?, tarif_per_jam=?, status=? WHERE id_lapangan=?";
         try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            isiParameter(ps, l); ps.executeUpdate();
+            ps.setString(1, x.getNama().trim());
+            ps.setString(2, x.getJenis().trim());
+            ps.setDouble(3, x.getTarifPerJam());
+            ps.setString(4, x.getStatus());
+            ps.setInt(5, x.getId());
+            ps.executeUpdate();
         } catch (SQLException e) {
-            if ("23000".equals(e.getSQLState())) throw new IllegalArgumentException("ID lapangan sudah digunakan.");
-            throw new IllegalStateException("Gagal menyimpan lapangan: " + e.getMessage(), e);
-        }
-    }
-
-    @Override
-    public void update(Lapangan l) {
-        String sql = "UPDATE lapangan SET nama=?,jenis=?,tarif_per_jam=?,status=? WHERE id_lapangan=?";
-        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, l.getNama()); ps.setString(2, l.getJenis());
-            ps.setDouble(3, l.getTarifPerJam()); ps.setString(4, l.getStatus());
-            ps.setInt(5, l.getId());
-            if (ps.executeUpdate() == 0) throw new IllegalArgumentException("Data lapangan tidak ditemukan.");
-        } catch (SQLException e) {
-            throw new IllegalStateException("Gagal mengubah lapangan: " + e.getMessage(), e);
+            throw new DataAksesException("Data lapangan gagal diubah.", e);
         }
     }
 
     @Override
     public void delete(int id) {
-        String sql = "DELETE FROM lapangan WHERE id_lapangan=?";
-        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(
+                "DELETE FROM lapangan WHERE id_lapangan=?")) {
             ps.setInt(1, id);
-            if (ps.executeUpdate() == 0) throw new IllegalArgumentException("Data lapangan tidak ditemukan.");
+            ps.executeUpdate();
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new DataAksesException("Lapangan tidak dapat dihapus karena sudah digunakan pada data reservasi.", e);
         } catch (SQLException e) {
-            if ("23000".equals(e.getSQLState())) throw new IllegalArgumentException("Lapangan tidak dapat dihapus karena sudah digunakan dalam reservasi.");
-            throw new IllegalStateException("Gagal menghapus lapangan: " + e.getMessage(), e);
+            throw new DataAksesException("Data lapangan gagal dihapus.", e);
         }
     }
 
-    private void isiParameter(PreparedStatement ps, Lapangan l) throws SQLException {
-        ps.setInt(1, l.getId()); ps.setString(2, l.getNama()); ps.setString(3, l.getJenis());
-        ps.setDouble(4, l.getTarifPerJam()); ps.setString(5, l.getStatus());
+    private List<Lapangan> query(String sql, Object... params) {
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            for (int i = 0; i < params.length; i++) {
+                ps.setObject(i + 1, params[i]);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Lapangan> list = new ArrayList<>();
+                while (rs.next()) {
+                    list.add(new Lapangan(rs.getInt("id_lapangan"), rs.getString("nama"), rs.getString("jenis"), rs.getDouble("tarif_per_jam"), rs.getString("status")));
+                }
+                return list;
+            }
+        } catch (SQLException e) {
+            throw new DataAksesException("Data lapangan gagal dibaca dari database.", e);
+        }
     }
 }
