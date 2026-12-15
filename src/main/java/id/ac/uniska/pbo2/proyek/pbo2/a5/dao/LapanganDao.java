@@ -15,7 +15,11 @@ public interface LapanganDao {
 
     List<Lapangan> findAll();
 
+    List<Lapangan> search(String keyword);
+
     Lapangan findById(int id);
+
+    boolean existsByNama(String nama, int excludeId);
 
     void insert(Lapangan lapangan);
 
