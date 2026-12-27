@@ -16,10 +16,26 @@ import java.util.List;
 public class LapanganDaoMemori implements LapanganDao {
 
     private final List<Lapangan> data = new ArrayList<>();
+    private int idTerakhir = 0;
 
     @Override
     public List<Lapangan> findAll() {
         return new ArrayList<>(data);
+    }
+
+    @Override
+    public List<Lapangan> search(String keyword) {
+        String kata = keyword == null ? "" : keyword.trim().toLowerCase();
+        List<Lapangan> hasil = new ArrayList<>();
+        for (Lapangan l : data) {
+            boolean cocok = (l.getNama() != null && l.getNama().toLowerCase().contains(kata))
+                    || (l.getJenis() != null && l.getJenis().toLowerCase().contains(kata))
+                    || (l.getStatus() != null && l.getStatus().toLowerCase().contains(kata));
+            if (cocok) {
+                hasil.add(l);
+            }
+        }
+        return hasil;
     }
 
     @Override
@@ -33,9 +49,31 @@ public class LapanganDaoMemori implements LapanganDao {
     }
 
     @Override
+    public boolean existsByNama(String nama, int excludeId) {
+        if (nama == null) {
+            return false;
+        }
+        String target = nama.trim();
+        for (Lapangan l : data) {
+            if (l.getId() != excludeId && l.getNama() != null
+                    && l.getNama().trim().equalsIgnoreCase(target)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public void insert(Lapangan lapangan) {
-        if (findById(lapangan.getId()) != null) {
-            throw new IllegalArgumentException("ID lapangan sudah digunakan.");
+        if (lapangan.getId() <= 0) {
+            lapangan.setId(++idTerakhir);
+        } else {
+            if (findById(lapangan.getId()) != null) {
+                throw new IllegalArgumentException("ID lapangan sudah digunakan.");
+            }
+            if (lapangan.getId() > idTerakhir) {
+                idTerakhir = lapangan.getId();
+            }
         }
         data.add(lapangan);
     }
