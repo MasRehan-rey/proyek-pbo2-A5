@@ -1,0 +1,19 @@
+# Build
+target/
+build/
+dist/
+
+# Database credentials
+config.properties
+
+# NetBeans
+nbproject/private/
+*.class
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+package id.ac.uniska.pbo2.proyek.pbo2.a5.dao.jdbc;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.config.Database; import id.ac.uniska.pbo2.proyek.pbo2.a5.dao.PelangganDao; import id.ac.uniska.pbo2.proyek.pbo2.a5.model.Pelanggan; import java.sql.*; import java.util.*;
+public class PelangganDaoJdbc implements PelangganDao {
+ private Pelanggan map(ResultSet r)throws SQLException{return new Pelanggan(r.getInt("id_pelanggan"),r.getString("nama"),r.getString("no_telepon"),r.getString("email"));}
+ public List<Pelanggan> findAll(){try(Connection c=Database.getConnection();PreparedStatement p=c.prepareStatement("SELECT * FROM pelanggan ORDER BY id_pelanggan");ResultSet r=p.executeQuery()){List<Pelanggan>a=new ArrayList<>();while(r.next())a.add(map(r));return a;}catch(SQLException e){throw fail(e);}}
+ public Optional<Pelanggan> findById(int id){try(Connection c=Database.getConnection();PreparedStatement p=c.prepareStatement("SELECT * FROM pelanggan WHERE id_pelanggan=?")){p.setInt(1,id);try(ResultSet r=p.executeQuery()){return r.next()?Optional.of(map(r)):Optional.empty();}}catch(SQLException e){throw fail(e);}}
+ public void insert(Pelanggan x){String q="INSERT INTO pelanggan(nama,no_telepon,email) VALUES(?,?,?)";try(Connection c=Database.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setString(1,x.getNama());p.setString(2,x.getNoTelepon());p.setString(3,x.getEmail());p.executeUpdate();}catch(SQLException e){throw fail(e);}}
+ public void update(Pelanggan x){String q="UPDATE pelanggan SET nama=?,no_telepon=?,email=? WHERE id_pelanggan=?";try(Connection c=Database.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setString(1,x.getNama());p.setString(2,x.getNoTelepon());p.setString(3,x.getEmail());p.setInt(4,x.getId());if(p.executeUpdate()==0)throw new IllegalArgumentException("Pelanggan tidak ditemukan.");}catch(SQLException e){throw fail(e);}}
+ public void delete(int id){try(Connection c=Database.getConnection();PreparedStatement p=c.prepareStatement("DELETE FROM pelanggan WHERE id_pelanggan=?")){p.setInt(1,id);if(p.executeUpdate()==0)throw new IllegalArgumentException("Pelanggan tidak ditemukan.");}catch(SQLException e){throw fail(e);}}
+ private RuntimeException fail(SQLException e){return new IllegalStateException("Operasi database pelanggan gagal: "+e.getMessage(),e);}
+}
