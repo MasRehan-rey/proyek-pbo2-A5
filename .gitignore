@@ -1,19 +1,17 @@
-# Build
+# Maven/build output
 target/
 build/
 dist/
-
-# Database credentials
-config.properties
-
-# NetBeans
-nbproject/private/
 *.class
 
-# IDE
+# Local database credentials
+config.properties
+
+# NetBeans private settings
+nbproject/private/
+
+# IDE and OS
 .idea/
 .vscode/
-
-# OS
 .DS_Store
 Thumbs.db

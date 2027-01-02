@@ -2,6 +2,10 @@
 package id.ac.uniska.pbo2.proyek.pbo2.a5.dao.jdbc;
 
 import id.ac.uniska.pbo2.proyek.pbo2.a5.config.Database;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.exception.DataAksesException;
+import id.ac.uniska.pbo2.proyek.pbo2.a5.util.ValidasiReservasi;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.sql.*;
 import java.time.*;
 import java.util.*;
@@ -11,6 +15,7 @@ import java.util.*;
  * reporting, and field recap.
  */
 public class ReservasiDaoJdbc {
+    private static final Logger LOGGER = Logger.getLogger(ReservasiDaoJdbc.class.getName());
 
     // =========================================
     // DATA PILIHAN
@@ -109,11 +114,7 @@ public class ReservasiDaoJdbc {
         LocalTime mulai,
         LocalTime selesai
     ) {
-        if (!selesai.isAfter(mulai)) {
-            throw new IllegalArgumentException(
-                "Jam selesai harus setelah jam mulai."
-            );
-        }
+        ValidasiReservasi.validasi(lap, pelanggan, tanggal, mulai, selesai);
 
         if (!tersedia(lap, tanggal, mulai, selesai)) {
             throw new IllegalArgumentException(
@@ -393,9 +394,9 @@ public class ReservasiDaoJdbc {
     // =========================================
 
     private RuntimeException fail(SQLException e) {
-        return new IllegalStateException(
-            "Operasi database reservasi gagal: "
-            + e.getMessage(),
+        LOGGER.log(Level.SEVERE, "Operasi database reservasi gagal", e);
+        return new DataAksesException(
+            "Operasi database reservasi gagal. Periksa koneksi dan struktur database.",
             e
         );
     }
