@@ -43,6 +43,13 @@ private final javax.swing.table.DefaultTableModel rekapModel =
             }
         };
 
+<<<<<<< HEAD
+=======
+private static final java.time.format.DateTimeFormatter FORMAT_TANGGAL =
+        java.time.format.DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                .withResolverStyle(java.time.format.ResolverStyle.STRICT);
+
+>>>>>>> 10a9d53 (bagian ananda)
 // =========================================
 // CONSTRUCTOR
 // =========================================
@@ -69,12 +76,17 @@ public PanelLaporan() {
     java.time.LocalDate sekarang = java.time.LocalDate.now();
 
     tglDariField.setText(
+<<<<<<< HEAD
             sekarang.withDayOfMonth(1).toString()
+=======
+            sekarang.withDayOfMonth(1).format(FORMAT_TANGGAL)
+>>>>>>> 10a9d53 (bagian ananda)
     );
 
     tglSampaiField.setText(
             sekarang.withDayOfMonth(
                     sekarang.lengthOfMonth()
+<<<<<<< HEAD
             ).toString()
     );
 
@@ -94,6 +106,48 @@ public PanelLaporan() {
     // Tampilkan laporan dan rekap awal
     muatLaporan();
     muatRekap();
+=======
+            ).format(FORMAT_TANGGAL)
+    );
+
+    btnTampilkan.addActionListener(e -> muatTabAktif());
+    btnEkspor.addActionListener(e -> eksporCsv());
+    btnCetak.addActionListener(e -> cetak());
+
+    // Muat ulang sesuai tab yang dibuka
+    laporanTab.addChangeListener(e -> {
+        muatTabAktif();
+    });
+
+    // Tampilkan laporan dan rekap awal
+    muatRekap();
+    muatLaporan();
+
+    reservasiTabel.getColumnModel().getColumn(3).setCellRenderer(
+            new javax.swing.table.DefaultTableCellRenderer() {
+        @Override
+        protected void setValue(Object v) {
+            super.setValue(v instanceof java.sql.Date d
+                    ? d.toLocalDate().format(FORMAT_TANGGAL) : v);
+        }
+    });
+
+    // Muat ulang saat halaman dibuka agar data terbaru tampil
+    addComponentListener(new java.awt.event.ComponentAdapter() {
+        @Override
+        public void componentShown(java.awt.event.ComponentEvent e) {
+            muatTabAktif();
+        }
+    });
+}
+
+private void muatTabAktif() {
+    if (laporanTab.getSelectedIndex() == 1) {
+        muatRekap();
+    } else {
+        muatLaporan();
+    }
+>>>>>>> 10a9d53 (bagian ananda)
 }
 
 // =========================================
@@ -104,12 +158,20 @@ private void muatLaporan() {
     try {
         java.time.LocalDate dari =
                 java.time.LocalDate.parse(
+<<<<<<< HEAD
                         tglDariField.getText().trim()
+=======
+                        tglDariField.getText().trim(), FORMAT_TANGGAL
+>>>>>>> 10a9d53 (bagian ananda)
                 );
 
         java.time.LocalDate sampai =
                 java.time.LocalDate.parse(
+<<<<<<< HEAD
                         tglSampaiField.getText().trim()
+=======
+                        tglSampaiField.getText().trim(), FORMAT_TANGGAL
+>>>>>>> 10a9d53 (bagian ananda)
                 );
 
         if (sampai.isBefore(dari)) {
@@ -147,6 +209,16 @@ private void muatLaporan() {
                 + rupiah.format(total)
         );
 
+<<<<<<< HEAD
+=======
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Format tanggal harus dd/MM/yyyy. Contoh: 05/01/2027",
+                "Laporan",
+                javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+>>>>>>> 10a9d53 (bagian ananda)
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(
                 this,
@@ -192,7 +264,11 @@ private void muatRekap() {
                 );
 
         ringkasanLabel.setText(
+<<<<<<< HEAD
                 "Total reservasi: " + totalReservasi
+=======
+                "Rekap semua tanggal | Total reservasi: " + totalReservasi
+>>>>>>> 10a9d53 (bagian ananda)
                 + " | Total pendapatan: "
                 + rupiah.format(totalPendapatan)
         );
@@ -338,9 +414,15 @@ private void cetak() {
         statusLabel = new javax.swing.JLabel();
         statusCombo = new javax.swing.JComboBox<>();
         buttonPanel = new javax.swing.JPanel();
+<<<<<<< HEAD
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+=======
+        btnTampilkan = new javax.swing.JButton();
+        btnEkspor = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
+>>>>>>> 10a9d53 (bagian ananda)
         tabPanel = new javax.swing.JPanel();
         laporanLabel = new javax.swing.JLabel();
         laporanTab = new javax.swing.JTabbedPane();
@@ -356,19 +438,31 @@ private void cetak() {
         atasPanel.setLayout(new java.awt.BorderLayout());
 
         judulLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+<<<<<<< HEAD
         judulLabel.setText("Filter Laporan");
+=======
+        judulLabel.setText("Laporan Reservasi");
+>>>>>>> 10a9d53 (bagian ananda)
         atasPanel.add(judulLabel, java.awt.BorderLayout.PAGE_START);
 
         formPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 1, 1, 1));
         formPanel.setLayout(new java.awt.GridLayout(0, 2, 0, 8));
 
+<<<<<<< HEAD
         tglDariLabel.setText("Tanggal Dari");
+=======
+        tglDariLabel.setText("Tanggal Dari (dd/MM/yyyy)");
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(tglDariLabel);
 
         tglDariField.setText("dd/MM/yyyy");
         formPanel.add(tglDariField);
 
+<<<<<<< HEAD
         tglSampaiLabel.setText("Tanggal Sampai");
+=======
+        tglSampaiLabel.setText("Tanggal Sampai (dd/MM/yyyy)");
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(tglSampaiLabel);
 
         tglSampaiField.setText("dd/MM/yyyy");
@@ -385,6 +479,7 @@ private void cetak() {
         buttonPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 1, 1, 1));
         buttonPanel.setLayout(new java.awt.GridLayout());
 
+<<<<<<< HEAD
         jButton1.setBackground(new java.awt.Color(0, 102, 204));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setText("Tampilkan");
@@ -400,6 +495,25 @@ private void cetak() {
         jButton3.setText("Cetak");
         jButton3.addActionListener(this::jButton3ActionPerformed);
         buttonPanel.add(jButton3);
+=======
+        btnTampilkan.setBackground(new java.awt.Color(0, 102, 204));
+        btnTampilkan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnTampilkan.setForeground(new java.awt.Color(255, 255, 255));
+        btnTampilkan.setText("Tampilkan");
+        buttonPanel.add(btnTampilkan);
+
+        btnEkspor.setBackground(new java.awt.Color(21, 128, 61));
+        btnEkspor.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEkspor.setForeground(new java.awt.Color(255, 255, 255));
+        btnEkspor.setText("Ekspor CSV");
+        buttonPanel.add(btnEkspor);
+
+        btnCetak.setBackground(new java.awt.Color(15, 118, 110));
+        btnCetak.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCetak.setForeground(new java.awt.Color(255, 255, 255));
+        btnCetak.setText("Cetak");
+        buttonPanel.add(btnCetak);
+>>>>>>> 10a9d53 (bagian ananda)
 
         atasPanel.add(buttonPanel, java.awt.BorderLayout.PAGE_END);
 
@@ -448,18 +562,27 @@ private void cetak() {
         add(tabPanel, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+<<<<<<< HEAD
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
 
+=======
+>>>>>>> 10a9d53 (bagian ananda)
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel atasPanel;
     private javax.swing.JPanel buttonPanel;
     private javax.swing.JPanel formPanel;
+<<<<<<< HEAD
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+=======
+    private javax.swing.JButton btnTampilkan;
+    private javax.swing.JButton btnEkspor;
+    private javax.swing.JButton btnCetak;
+>>>>>>> 10a9d53 (bagian ananda)
     private javax.swing.JLabel judulLabel;
     private javax.swing.JLabel laporanLabel;
     private javax.swing.JTabbedPane laporanTab;

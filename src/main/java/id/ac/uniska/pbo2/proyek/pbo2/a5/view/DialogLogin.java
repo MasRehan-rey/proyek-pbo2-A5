@@ -24,6 +24,17 @@ public class DialogLogin extends javax.swing.JDialog {
         setLocationRelativeTo(parent);
         usernameField.setText("admin");
         passwordField.setText("");
+<<<<<<< HEAD
+=======
+        getRootPane().setDefaultButton(masukButton);
+        getRootPane().registerKeyboardAction(e -> dispose(),
+                javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
+        setSize(360, getPreferredSize().height + 20);
+        setResizable(false);
+        setLocationRelativeTo(parent);
+        java.awt.EventQueue.invokeLater(passwordField::requestFocusInWindow);
+>>>>>>> 10a9d53 (bagian ananda)
     }
 
     /**
@@ -42,9 +53,16 @@ public class DialogLogin extends javax.swing.JDialog {
         usernameLabel = new javax.swing.JLabel();
         usernameField = new javax.swing.JTextField();
         passwordLabel = new javax.swing.JLabel();
+<<<<<<< HEAD
         passwordField = new javax.swing.JTextField();
         buttonPanel = new javax.swing.JPanel();
         masukButton = new javax.swing.JButton();
+=======
+        passwordField = new javax.swing.JPasswordField();
+        buttonPanel = new javax.swing.JPanel();
+        masukButton = new javax.swing.JButton();
+        btnBatal = new javax.swing.JButton();
+>>>>>>> 10a9d53 (bagian ananda)
         pesanLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -67,13 +85,19 @@ public class DialogLogin extends javax.swing.JDialog {
         usernameLabel.setText("Username");
         formPanel.add(usernameLabel);
 
+<<<<<<< HEAD
         usernameField.setText("Masukkan username");
+=======
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(usernameField);
 
         passwordLabel.setText("Password");
         formPanel.add(passwordLabel);
 
+<<<<<<< HEAD
         passwordField.setText("Masukkan password ••••••••");
+=======
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(passwordField);
 
         getContentPane().add(formPanel, java.awt.BorderLayout.CENTER);
@@ -83,9 +107,20 @@ public class DialogLogin extends javax.swing.JDialog {
 
         masukButton.setBackground(new java.awt.Color(0, 102, 204));
         masukButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+<<<<<<< HEAD
         masukButton.setText("MASUK");
         masukButton.addActionListener(this::masukButtonActionPerformed);
         buttonPanel.add(masukButton);
+=======
+        masukButton.setForeground(new java.awt.Color(255, 255, 255));
+        masukButton.setText("MASUK");
+        masukButton.addActionListener(this::masukButtonActionPerformed);
+        buttonPanel.add(masukButton);
+
+        btnBatal.setText("Batal");
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
+        buttonPanel.add(btnBatal);
+>>>>>>> 10a9d53 (bagian ananda)
         buttonPanel.add(pesanLabel);
 
         getContentPane().add(buttonPanel, java.awt.BorderLayout.PAGE_END);
@@ -93,6 +128,7 @@ public class DialogLogin extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+<<<<<<< HEAD
     private void masukButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_masukButtonActionPerformed
         id.ac.uniska.pbo2.proyek.pbo2.a5.service.AuthService auth = new id.ac.uniska.pbo2.proyek.pbo2.a5.service.AuthService();
         try {
@@ -100,6 +136,21 @@ public class DialogLogin extends javax.swing.JDialog {
                 dispose(); new DashboardFrame().setVisible(true);
             } else { pesanLabel.setText("Username atau password salah."); passwordField.setText(""); }
         } catch (RuntimeException ex) { pesanLabel.setText("Koneksi database gagal."); javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Database", javax.swing.JOptionPane.ERROR_MESSAGE); }
+=======
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void masukButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_masukButtonActionPerformed
+        id.ac.uniska.pbo2.proyek.pbo2.a5.service.AuthService auth = new id.ac.uniska.pbo2.proyek.pbo2.a5.service.AuthService();
+        char[] kataSandi = passwordField.getPassword();
+        try {
+            if (auth.login(usernameField.getText().trim(), kataSandi)) {
+                dispose(); new DashboardFrame().setVisible(true);
+            } else { pesanLabel.setText("Username atau password salah."); passwordField.setText(""); }
+        } catch (RuntimeException ex) { pesanLabel.setText("Koneksi database gagal."); javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Database", javax.swing.JOptionPane.ERROR_MESSAGE); }
+        finally { java.util.Arrays.fill(kataSandi, '\0'); }
+>>>>>>> 10a9d53 (bagian ananda)
     }//GEN-LAST:event_masukButtonActionPerformed
 
     /**
@@ -140,13 +191,21 @@ public class DialogLogin extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+<<<<<<< HEAD
+=======
+    private javax.swing.JButton btnBatal;
+>>>>>>> 10a9d53 (bagian ananda)
     private javax.swing.JPanel buttonPanel;
     private javax.swing.JPanel formPanel;
     private javax.swing.JLabel judulLabel;
     private javax.swing.JPanel judulPanel;
     private javax.swing.JLabel keteranganLabel;
     private javax.swing.JButton masukButton;
+<<<<<<< HEAD
     private javax.swing.JTextField passwordField;
+=======
+    private javax.swing.JPasswordField passwordField;
+>>>>>>> 10a9d53 (bagian ananda)
     private javax.swing.JLabel passwordLabel;
     private javax.swing.JLabel pesanLabel;
     private javax.swing.JTextField usernameField;

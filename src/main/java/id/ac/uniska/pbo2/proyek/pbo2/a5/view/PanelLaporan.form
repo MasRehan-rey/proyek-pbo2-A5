@@ -37,7 +37,11 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="18" style="1"/>
             </Property>
+<<<<<<< HEAD
             <Property name="text" type="java.lang.String" value="Filter Laporan"/>
+=======
+            <Property name="text" type="java.lang.String" value="Laporan Reservasi"/>
+>>>>>>> 10a9d53 (bagian ananda)
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -67,7 +71,11 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="tglDariLabel">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Tanggal Dari"/>
+=======
+                <Property name="text" type="java.lang.String" value="Tanggal Dari (dd/MM/yyyy)"/>
+>>>>>>> 10a9d53 (bagian ananda)
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="tglDariField">
@@ -77,7 +85,11 @@
             </Component>
             <Component class="javax.swing.JLabel" name="tglSampaiLabel">
               <Properties>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Tanggal Sampai"/>
+=======
+                <Property name="text" type="java.lang.String" value="Tanggal Sampai (dd/MM/yyyy)"/>
+>>>>>>> 10a9d53 (bagian ananda)
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="tglSampaiField">
@@ -126,7 +138,11 @@
             <Property name="rows" type="int" value="1"/>
           </Layout>
           <SubComponents>
+<<<<<<< HEAD
             <Component class="javax.swing.JButton" name="jButton1">
+=======
+            <Component class="javax.swing.JButton" name="btnTampilkan">
+>>>>>>> 10a9d53 (bagian ananda)
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="cc" green="66" red="0" type="rgb"/>
@@ -134,6 +150,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="12" style="1"/>
                 </Property>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Tampilkan"/>
               </Properties>
             </Component>
@@ -141,10 +158,23 @@
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="33" green="cc" red="0" type="rgb"/>
+=======
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Tampilkan"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnEkspor">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="3d" green="80" red="15" type="rgb"/>
+>>>>>>> 10a9d53 (bagian ananda)
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="12" style="1"/>
                 </Property>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Ekspor CSV"/>
               </Properties>
             </Component>
@@ -152,15 +182,35 @@
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="cc" green="cc" red="0" type="rgb"/>
+=======
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Ekspor CSV"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnCetak">
+              <Properties>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="6e" green="76" red="f" type="rgb"/>
+>>>>>>> 10a9d53 (bagian ananda)
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="12" style="1"/>
                 </Property>
+<<<<<<< HEAD
                 <Property name="text" type="java.lang.String" value="Cetak"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton3ActionPerformed"/>
               </Events>
+=======
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Cetak"/>
+              </Properties>
+>>>>>>> 10a9d53 (bagian ananda)
             </Component>
           </SubComponents>
         </Container>

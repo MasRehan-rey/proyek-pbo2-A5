@@ -84,19 +84,26 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="usernameField">
+<<<<<<< HEAD
           <Properties>
             <Property name="text" type="java.lang.String" value="Masukkan username"/>
           </Properties>
+=======
+>>>>>>> 10a9d53 (bagian ananda)
         </Component>
         <Component class="javax.swing.JLabel" name="passwordLabel">
           <Properties>
             <Property name="text" type="java.lang.String" value="Password"/>
           </Properties>
         </Component>
+<<<<<<< HEAD
         <Component class="javax.swing.JTextField" name="passwordField">
           <Properties>
             <Property name="text" type="java.lang.String" value="Masukkan password &#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"/>
           </Properties>
+=======
+        <Component class="javax.swing.JPasswordField" name="passwordField">
+>>>>>>> 10a9d53 (bagian ananda)
         </Component>
       </SubComponents>
     </Container>
@@ -127,12 +134,29 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="12" style="1"/>
             </Property>
+<<<<<<< HEAD
+=======
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+>>>>>>> 10a9d53 (bagian ananda)
             <Property name="text" type="java.lang.String" value="MASUK"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="masukButtonActionPerformed"/>
           </Events>
         </Component>
+<<<<<<< HEAD
+=======
+        <Component class="javax.swing.JButton" name="btnBatal">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Batal"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBatalActionPerformed"/>
+          </Events>
+        </Component>
+>>>>>>> 10a9d53 (bagian ananda)
         <Component class="javax.swing.JLabel" name="pesanLabel">
         </Component>
       </SubComponents>

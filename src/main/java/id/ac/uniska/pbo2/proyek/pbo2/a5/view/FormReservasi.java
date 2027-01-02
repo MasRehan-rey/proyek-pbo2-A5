@@ -33,6 +33,13 @@ public class FormReservasi extends javax.swing.JPanel {
                 }
             };
 
+<<<<<<< HEAD
+=======
+    private static final java.time.format.DateTimeFormatter FORMAT_TANGGAL =
+            java.time.format.DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                    .withResolverStyle(java.time.format.ResolverStyle.STRICT);
+
+>>>>>>> 10a9d53 (bagian ananda)
     // =========================================
     // CONSTRUCTOR
     // =========================================
@@ -44,7 +51,11 @@ public class FormReservasi extends javax.swing.JPanel {
 
         // Nilai awal form
         tanggalField.setText(
+<<<<<<< HEAD
                 java.time.LocalDate.now().toString()
+=======
+                java.time.LocalDate.now().format(FORMAT_TANGGAL)
+>>>>>>> 10a9d53 (bagian ananda)
         );
 
         jamMulaiField.setText("08:00");
@@ -66,9 +77,34 @@ public class FormReservasi extends javax.swing.JPanel {
                 e -> ubahStatus("Selesai")
         );
 
+<<<<<<< HEAD
         // Memuat data awal
         muatPilihan();
         muatData();
+=======
+        // Tanggal pada tabel ditampilkan dengan format yang sama dengan input
+        reservasiTabel.getColumnModel().getColumn(3).setCellRenderer(
+                new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            protected void setValue(Object v) {
+                super.setValue(v instanceof java.sql.Date d
+                        ? d.toLocalDate().format(FORMAT_TANGGAL) : v);
+            }
+        });
+
+        // Memuat data awal
+        muatPilihan();
+        muatData();
+
+        // Muat ulang saat halaman dibuka agar pelanggan/lapangan baru ikut muncul
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent e) {
+                muatPilihan();
+                muatData();
+            }
+        });
+>>>>>>> 10a9d53 (bagian ananda)
     }
 
     // =========================================
@@ -77,6 +113,12 @@ public class FormReservasi extends javax.swing.JPanel {
 
     private void muatPilihan() {
         try {
+<<<<<<< HEAD
+=======
+            Object lapanganLama = lapanganCombo.getSelectedItem();
+            Object pelangganLama = pelangganCombo.getSelectedItem();
+
+>>>>>>> 10a9d53 (bagian ananda)
             lapanganCombo.removeAllItems();
 
             for (var lapangan : dao.lapangan()) {
@@ -89,6 +131,13 @@ public class FormReservasi extends javax.swing.JPanel {
                 pelangganCombo.addItem(pelanggan.toString());
             }
 
+<<<<<<< HEAD
+=======
+            // Tidak ada pilihan otomatis, agar tidak salah memesan
+            pilihUlang(lapanganCombo, lapanganLama);
+            pilihUlang(pelangganCombo, pelangganLama);
+
+>>>>>>> 10a9d53 (bagian ananda)
         } catch (RuntimeException e) {
             pesanError(
                     "Gagal memuat pilihan lapangan dan pelanggan:\n"
@@ -97,6 +146,14 @@ public class FormReservasi extends javax.swing.JPanel {
         }
     }
 
+<<<<<<< HEAD
+=======
+    private void pilihUlang(javax.swing.JComboBox<String> combo, Object lama) {
+        combo.setSelectedIndex(-1);
+        combo.setSelectedItem(lama);
+    }
+
+>>>>>>> 10a9d53 (bagian ananda)
     // =========================================
     // VALIDASI TANGGAL
     // =========================================
@@ -104,13 +161,22 @@ public class FormReservasi extends javax.swing.JPanel {
     private java.time.LocalDate tanggal() {
         try {
             return java.time.LocalDate.parse(
+<<<<<<< HEAD
                     tanggalField.getText().trim()
+=======
+                    tanggalField.getText().trim(), FORMAT_TANGGAL
+>>>>>>> 10a9d53 (bagian ananda)
             );
 
         } catch (java.time.format.DateTimeParseException e) {
             throw new IllegalArgumentException(
+<<<<<<< HEAD
                     "Format tanggal harus YYYY-MM-DD.\n"
                     + "Contoh: 2027-01-05"
+=======
+                    "Format tanggal harus dd/MM/yyyy.\n"
+                    + "Contoh: 05/01/2027"
+>>>>>>> 10a9d53 (bagian ananda)
             );
         }
     }
@@ -349,18 +415,30 @@ public class FormReservasi extends javax.swing.JPanel {
 
     private void bersihkanInput() {
         tanggalField.setText(
+<<<<<<< HEAD
                 java.time.LocalDate.now().toString()
+=======
+                java.time.LocalDate.now().format(FORMAT_TANGGAL)
+>>>>>>> 10a9d53 (bagian ananda)
         );
 
         jamMulaiField.setText("08:00");
         jamSelesaiField.setText("09:00");
 
         if (lapanganCombo.getItemCount() > 0) {
+<<<<<<< HEAD
             lapanganCombo.setSelectedIndex(0);
         }
 
         if (pelangganCombo.getItemCount() > 0) {
             pelangganCombo.setSelectedIndex(0);
+=======
+            lapanganCombo.setSelectedIndex(-1);
+        }
+
+        if (pelangganCombo.getItemCount() > 0) {
+            pelangganCombo.setSelectedIndex(-1);
+>>>>>>> 10a9d53 (bagian ananda)
         }
     }
 
@@ -428,7 +506,11 @@ public class FormReservasi extends javax.swing.JPanel {
         atasPanel.setLayout(new java.awt.BorderLayout());
 
         judulLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+<<<<<<< HEAD
         judulLabel.setText("Data Reservasi");
+=======
+        judulLabel.setText("Transaksi Reservasi Lapangan");
+>>>>>>> 10a9d53 (bagian ananda)
         atasPanel.add(judulLabel, java.awt.BorderLayout.PAGE_START);
 
         formPanel.setLayout(new java.awt.GridLayout(0, 2, 0, 8));
@@ -445,10 +527,17 @@ public class FormReservasi extends javax.swing.JPanel {
         pelangganCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         formPanel.add(pelangganCombo);
 
+<<<<<<< HEAD
         tanggalLabel.setText("Tanggal");
         formPanel.add(tanggalLabel);
 
         jamMulaiLabel.setText("Jam Mulai");
+=======
+        tanggalLabel.setText("Tanggal (dd/MM/yyyy)");
+        formPanel.add(tanggalLabel);
+
+        jamMulaiLabel.setText("Jam Mulai (HH:mm)");
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(jamMulaiLabel);
 
         tanggalField.setText("dd/MM/yyyy");
@@ -457,7 +546,11 @@ public class FormReservasi extends javax.swing.JPanel {
         jamMulaiField.setText("HH:mm");
         formPanel.add(jamMulaiField);
 
+<<<<<<< HEAD
         jamSelesaiLabel.setText("Jam Selesai");
+=======
+        jamSelesaiLabel.setText("Jam Selesai (HH:mm)");
+>>>>>>> 10a9d53 (bagian ananda)
         formPanel.add(jamSelesaiLabel);
         formPanel.add(blankLabel);
 
@@ -475,7 +568,11 @@ public class FormReservasi extends javax.swing.JPanel {
         cekButton.setText("Cek Ketersediaan");
         buttonPanel.add(cekButton);
 
+<<<<<<< HEAD
         simpanButton.setBackground(new java.awt.Color(0, 204, 51));
+=======
+        simpanButton.setBackground(new java.awt.Color(21, 128, 61));
+>>>>>>> 10a9d53 (bagian ananda)
         simpanButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         simpanButton.setForeground(new java.awt.Color(255, 255, 255));
         simpanButton.setText("Simpan Reservasi");
@@ -518,13 +615,21 @@ public class FormReservasi extends javax.swing.JPanel {
         konfirmasiButton.setText("Konfirmasi");
         bawahPanel.add(konfirmasiButton);
 
+<<<<<<< HEAD
         batalkanButton.setBackground(new java.awt.Color(255, 0, 0));
+=======
+        batalkanButton.setBackground(new java.awt.Color(185, 28, 28));
+>>>>>>> 10a9d53 (bagian ananda)
         batalkanButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         batalkanButton.setForeground(new java.awt.Color(255, 255, 255));
         batalkanButton.setText("Batalkan");
         bawahPanel.add(batalkanButton);
 
+<<<<<<< HEAD
         selesaikanButton.setBackground(new java.awt.Color(0, 204, 0));
+=======
+        selesaikanButton.setBackground(new java.awt.Color(21, 128, 61));
+>>>>>>> 10a9d53 (bagian ananda)
         selesaikanButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         selesaikanButton.setForeground(new java.awt.Color(255, 255, 255));
         selesaikanButton.setText("Selesaikan");
