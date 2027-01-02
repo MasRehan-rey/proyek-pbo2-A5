@@ -1,0 +1,1 @@
+package id.ac.uniska.pbo2.proyek.pbo2.a5.config; public final class AppConfig { private AppConfig(){} public static final String APP_NAME="Aplikasi Reservasi Lapangan Olahraga"; public static final String DEFAULT_ADMIN="admin"; }
